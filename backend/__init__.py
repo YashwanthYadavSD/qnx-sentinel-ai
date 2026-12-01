@@ -1,0 +1,1 @@
+"""QNX Sentinel AI - Backend telemetry collector and API package."""

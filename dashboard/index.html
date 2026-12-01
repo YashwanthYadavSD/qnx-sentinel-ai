@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QNX Sentinel AI &mdash; Real-Time Safety &amp; Predictive Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">QS</div>
+        <div>
+          <h1 data-i18n="app.title">QNX Sentinel AI</h1>
+          <p class="subtitle" data-i18n="app.subtitle">Real-Time QNX OS 8.0 Safety Monitor &amp; ML Predictive Risk Engine</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span id="badge-sim" class="badge badge-info" data-i18n="badge.simulated">SIMULATED TELEMETRY</span>
+        <span id="badge-qnx" class="badge badge-warn">QNX: CONNECTING</span>
+        <span id="badge-ws" class="badge badge-muted">WS: CONNECTING</span>
+        <select id="lang-select" class="select-control" aria-label="Language selector">
+          <option value="en">English</option>
+          <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; (Hindi)</option>
+          <option value="kn">&#3221;&#3240;&#3277;&#3240;&#3233; (Kannada)</option>
+          <option value="te">&#3108;&#3142;&#3122;&#3137;&#3095;&#3137; (Telugu)</option>
+          <option value="ta">&#2980;&#2990;&#3007;&#2996;&#3021; (Tamil)</option>
+          <option value="ml">&#3374;&#3378;&#3375;&#3390;&#3379;&#3330; (Malayalam)</option>
+          <option value="mr">&#2350;&#2352;&#2366;&#2336;&#2368; (Marathi)</option>
+          <option value="bn">&#2476;&#2494;&#2434;&#2482;&#2494; (Bengali)</option>
+        </select>
+        <a href="/api/report/export" class="btn btn-secondary" data-i18n="btn.export">Export Report</a>
+      </div>
+    </header>
+
+    <div id="stale-banner" class="stale-banner hidden" role="status" aria-live="polite">
+      <span class="stale-dot" aria-hidden="true"></span>
+      <span id="stale-banner-text" data-i18n="stale.banner">Telemetry feed paused or stale &mdash; showing last persisted reading.</span>
+    </div>
+
+    <main class="main-content">
+      <section class="control-bar card" aria-label="Telemetry Stream Controls">
+        <div class="control-left">
+          <span class="control-label" data-i18n="sim.title">Vehicle Telemetry Simulator</span>
+          <label for="sim-mode" class="sr-only">Simulation Scenario</label>
+          <select id="sim-mode" class="select-control" aria-label="Simulation scenario">
+            <option value="mixed_cycle">Mixed Cycle (Demo Showcase)</option>
+            <option value="normal">Normal Cruising</option>
+            <option value="overheat">Engine Overheat</option>
+            <option value="battery_drain">Battery Voltage Drain</option>
+            <option value="overspeed">Sustained Overspeed</option>
+            <option value="low_oil_pressure">Low Oil Pressure</option>
+            <option value="brake_fade">Brake Thermal Fade</option>
+            <option value="combined_critical">Combined Critical Fault</option>
+          </select>
+          <button id="btn-sim-start" type="button" class="btn btn-primary" data-i18n="sim.start">Start Stream</button>
+          <button id="btn-sim-stop" type="button" class="btn btn-danger" data-i18n="sim.stop">Stop Stream</button>
+        </div>
+        <div class="control-right mono" id="sim-meta">
+          <span data-i18n="sim.target">QNX Target: 192.168.56.102:9101</span>
+          <span id="sim-status-text">Idle</span>
+        </div>
+      </section>
+
+      <section class="verdict-grid" aria-live="polite">
+        <article class="card verdict-card">
+          <div class="verdict-head">
+            <div>
+              <span class="eyebrow" data-i18n="qnx.eyebrow">Native C/C++ QNX Neutrino IPC</span>
+              <h2 data-i18n="qnx.verdict_title">Deterministic QNX Safety Verdict</h2>
+            </div>
+            <span id="qnx-level-pill" class="level-pill level-normal">NORMAL</span>
+          </div>
+          <p id="qnx-summary-text" class="verdict-summary" data-i18n="qnx.waiting">Waiting for QNX telemetry stream...</p>
+          <div class="verdict-meta mono">
+            <span><span data-i18n="qnx.latency">IPC Latency</span>: <strong id="qnx-latency">--</strong> &micro;s</span>
+            <span><span data-i18n="qnx.eval_us">Rule Eval</span>: <strong id="qnx-eval-us">--</strong> &micro;s</span>
+            <span><span data-i18n="qnx.ipc_rtt">IPC RTT</span>: <strong id="qnx-ipc-rtt">--</strong> &micro;s</span>
+            <span><span data-i18n="qnx.pulses">Heartbeats</span>: <strong id="qnx-pulses">--</strong></span>
+            <span><span data-i18n="qnx.messages">Messages</span>: <strong id="qnx-msg-count">--</strong></span>
+            <span><span data-i18n="qnx.uptime">Uptime</span>: <strong id="qnx-uptime">--</strong>s</span>
+          </div>
+        </article>
+
+        <article class="card verdict-card">
+          <div class="verdict-head">
+            <div>
+              <span id="ml-eyebrow" class="eyebrow" data-i18n="ml.eyebrow">Adaptive IsolationForest + Risk Classifier</span>
+              <h2 data-i18n="ml.verdict_title">ML Anomaly &amp; Predictive Risk</h2>
+            </div>
+            <span id="ml-risk-pill" class="level-pill level-normal">LOW RISK</span>
+          </div>
+          <p id="ml-explanation-text" class="verdict-summary" data-i18n="ml.waiting">Awaiting ML inference packet...</p>
+          <div class="verdict-meta mono">
+            <span><span data-i18n="ml.anomaly_label">Anomaly</span>: <strong id="ml-anomaly-flag">--</strong> (<span id="ml-anomaly-score">--</span>)</span>
+            <span><span data-i18n="ml.risk_prob_label">Elevated Risk Prob</span>: <strong id="ml-risk-prob">--</strong></span>
+          </div>
+          <div id="ml-drivers" class="drivers-row"></div>
+          <p class="disclaimer" data-i18n="ml.disclaimer">Note: ML risk scores are probabilistic estimates and complement deterministic QNX safety thresholds.</p>
+        </article>
+      </section>
+
+      <section class="sensors-grid" aria-label="Live Vehicle Sensor Channels">
+        <article class="card sensor-card" data-sensor="engine_temp_c">
+          <div class="sensor-top"><span data-i18n="sensor.engine_temp">Engine Temp</span><span class="sensor-unit">&deg;C</span></div>
+          <div class="sensor-value mono" id="val-engine_temp_c">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-engine_temp_c"></div></div>
+          <div class="sensor-range mono" data-i18n="range.engine_temp">Nominal: 80&ndash;98 &deg;C</div>
+        </article>
+
+        <article class="card sensor-card" data-sensor="battery_voltage_v">
+          <div class="sensor-top"><span data-i18n="sensor.battery_voltage">Battery Voltage</span><span class="sensor-unit">V</span></div>
+          <div class="sensor-value mono" id="val-battery_voltage_v">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-battery_voltage_v"></div></div>
+          <div class="sensor-range mono" data-i18n="range.battery_voltage">Nominal: 12.2&ndash;15.1 V</div>
+        </article>
+
+        <article class="card sensor-card" data-sensor="vehicle_speed_kmh">
+          <div class="sensor-top"><span data-i18n="sensor.vehicle_speed">Vehicle Speed</span><span class="sensor-unit">km/h</span></div>
+          <div class="sensor-value mono" id="val-vehicle_speed_kmh">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-vehicle_speed_kmh"></div></div>
+          <div class="sensor-range mono" data-i18n="range.vehicle_speed">Warn &gt;= 110 km/h</div>
+        </article>
+
+        <article class="card sensor-card" data-sensor="oil_pressure_kpa">
+          <div class="sensor-top"><span data-i18n="sensor.oil_pressure">Oil Pressure</span><span class="sensor-unit">kPa</span></div>
+          <div class="sensor-value mono" id="val-oil_pressure_kpa">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-oil_pressure_kpa"></div></div>
+          <div class="sensor-range mono" data-i18n="range.oil_pressure">Nominal: &gt; 180 kPa (RPM &gt;= 300)</div>
+        </article>
+
+        <article class="card sensor-card" data-sensor="rpm">
+          <div class="sensor-top"><span data-i18n="sensor.rpm">Engine RPM</span><span class="sensor-unit">RPM</span></div>
+          <div class="sensor-value mono" id="val-rpm">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-rpm"></div></div>
+          <div class="sensor-range mono" data-i18n="range.rpm">Nominal: 0&ndash;3999</div>
+        </article>
+
+        <article class="card sensor-card" data-sensor="brake_temp_c">
+          <div class="sensor-top"><span data-i18n="sensor.brake_temp">Brake Temp</span><span class="sensor-unit">&deg;C</span></div>
+          <div class="sensor-value mono" id="val-brake_temp_c">--</div>
+          <div class="sensor-bar"><div class="sensor-fill" id="bar-brake_temp_c"></div></div>
+          <div class="sensor-range mono" data-i18n="range.brake_temp">Nominal: 25&ndash;319 &deg;C</div>
+        </article>
+      </section>
+
+      <section class="main-split">
+        <article class="card chart-card">
+          <div class="section-head">
+            <h3 data-i18n="chart.title">Live Multi-Sensor Telemetry Trend</h3>
+            <div class="chart-legend mono">
+              <span class="leg-temp" data-i18n="chart.leg_temp">Engine Temp (&deg;C)</span>
+              <span class="leg-brake" data-i18n="chart.leg_brake">Brake Temp (&deg;C / 3)</span>
+              <span class="leg-speed" data-i18n="chart.leg_speed">Speed (km/h)</span>
+              <span class="leg-batt" data-i18n="chart.leg_batt">Battery (V &times; 10)</span>
+            </div>
+          </div>
+          <canvas id="telemetry-chart" width="840" height="270" role="img" aria-label="Multi-sensor live telemetry trend chart"></canvas>
+        </article>
+
+        <article class="card health-card">
+          <div class="section-head">
+            <h3 data-i18n="health.title">System Health &amp; ML Model Metrics</h3>
+          </div>
+          <div class="kpi-grid mono">
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.readings">Total Readings</span>
+              <strong id="kpi-readings">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.warnings">Warnings</span>
+              <strong id="kpi-warnings" class="text-warn">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.criticals">Critical Alerts</span>
+              <strong id="kpi-criticals" class="text-crit">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.faults">Sensor Faults</span>
+              <strong id="kpi-faults" class="text-fault">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.predictions">ML Inferences</span>
+              <strong id="kpi-predictions">0</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" data-i18n="kpi.prov_flags">Provenance Flags</span>
+              <strong id="kpi-prov" class="text-warn">0</strong>
+            </div>
+          </div>
+          <div class="health-list mono" id="system-health-list">
+            <div><span data-i18n="health.qnx_node">QNX Node</span><strong id="health-qnx-host">qnx-sentinel (QNX 8.0.0)</strong></div>
+            <div><span data-i18n="health.disk">/data Free</span><strong id="health-qnx-disk">-- MB</strong></div>
+            <div><span data-i18n="health.anom_model">Anomaly Model</span><strong id="health-anom-metrics">--</strong></div>
+            <div><span data-i18n="health.risk_model">Risk Classifier</span><strong id="health-risk-metrics">--</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="tables-split">
+        <article class="card table-card">
+          <div class="section-head">
+            <h3 data-i18n="alerts.title">Safety &amp; Predictive Alerts</h3>
+            <span class="muted mono" data-i18n="alerts.latest">Latest 20</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="col.time">Time</th>
+                  <th scope="col" data-i18n="col.severity">Severity</th>
+                  <th scope="col" data-i18n="col.source">Source</th>
+                  <th scope="col" data-i18n="col.details">Details</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card table-card">
+          <div class="section-head">
+            <h3 data-i18n="ml_log.title">ML Prediction History</h3>
+            <span class="muted mono" data-i18n="alerts.latest">Latest 20</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="col.time">Time</th>
+                  <th scope="col" data-i18n="col.risk">Risk</th>
+                  <th scope="col" data-i18n="col.anomaly">Anomaly</th>
+                  <th scope="col" data-i18n="col.factors">Top Feature</th>
+                </tr>
+              </thead>
+              <tbody id="ml-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

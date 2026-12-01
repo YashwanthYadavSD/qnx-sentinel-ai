@@ -1,0 +1,170 @@
+{
+  "selected_model": "ExtraTreesClassifier+Calibrated(sigmoid)",
+  "base_estimator": "ExtraTreesClassifier",
+  "model_version": "risk-clf-v2.0",
+  "target_horizon_steps": 5,
+  "risk_classes": [
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+  ],
+  "train_samples": 3292,
+  "test_samples": 1045,
+  "accuracy": 0.9541,
+  "macro_f1": 0.9222,
+  "weighted_f1": 0.9539,
+  "calibration": {
+    "method": "sigmoid_stratified_group_kfold",
+    "cv_comparison": {
+      "sigmoid": {
+        "cv_macro_f1": 0.7814,
+        "cv_log_loss": 0.4431
+      },
+      "isotonic": {
+        "cv_macro_f1": 0.7293,
+        "cv_log_loss": 0.4147
+      }
+    },
+    "multiclass_brier_score": 0.0714,
+    "elevated_brier_score": 0.0077,
+    "log_loss": 0.1512,
+    "top_class_ece": 0.0389,
+    "elevated_ece": 0.0296
+  },
+  "pre_critical_escalation": {
+    "samples": 958,
+    "accuracy": 0.9499,
+    "macro_f1": 0.8678,
+    "elevated_precision": 0.9908,
+    "elevated_recall": 0.9789,
+    "elevated_roc_auc": 0.9984,
+    "elevated_brier_score": 0.0084,
+    "elevated_ece": 0.0316
+  },
+  "cv_selection": {
+    "RandomForestClassifier": {
+      "cv_accuracy": 0.8873,
+      "cv_macro_f1": 0.7918,
+      "cv_weighted_f1": 0.8866,
+      "cv_log_loss": 0.2572
+    },
+    "ExtraTreesClassifier": {
+      "cv_accuracy": 0.9095,
+      "cv_macro_f1": 0.8362,
+      "cv_weighted_f1": 0.9092,
+      "cv_log_loss": 0.2406
+    },
+    "GradientBoostingClassifier": {
+      "cv_accuracy": 0.8843,
+      "cv_macro_f1": 0.783,
+      "cv_weighted_f1": 0.8828,
+      "cv_log_loss": 0.3389
+    }
+  },
+  "model_comparison": {
+    "RandomForestClassifier": {
+      "cv_accuracy": 0.8873,
+      "cv_macro_f1": 0.7918,
+      "cv_weighted_f1": 0.8866,
+      "cv_log_loss": 0.2572
+    },
+    "ExtraTreesClassifier": {
+      "cv_accuracy": 0.9095,
+      "cv_macro_f1": 0.8362,
+      "cv_weighted_f1": 0.9092,
+      "cv_log_loss": 0.2406
+    },
+    "GradientBoostingClassifier": {
+      "cv_accuracy": 0.8843,
+      "cv_macro_f1": 0.783,
+      "cv_weighted_f1": 0.8828,
+      "cv_log_loss": 0.3389
+    }
+  },
+  "confusion_matrix_labels": [
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+  ],
+  "confusion_matrix": [
+    [
+      624,
+      3,
+      0,
+      0
+    ],
+    [
+      7,
+      152,
+      3,
+      0
+    ],
+    [
+      0,
+      21,
+      116,
+      2
+    ],
+    [
+      0,
+      1,
+      11,
+      105
+    ]
+  ],
+  "feature_importances": {
+    "engine_temp_c": 0.1609,
+    "thermal_load_index": 0.1197,
+    "battery_voltage_v": 0.1105,
+    "oil_pressure_kpa": 0.105,
+    "rpm": 0.1013,
+    "brake_temp_c": 0.1004,
+    "oil_per_krpm": 0.0851,
+    "vehicle_speed_kmh": 0.0704,
+    "delta_engine_temp_c": 0.048,
+    "delta_brake_temp_c": 0.042,
+    "delta_battery_voltage_v": 0.0293,
+    "delta_oil_pressure_kpa": 0.0274
+  },
+  "classification_report": {
+    "Low": {
+      "precision": 0.9889064976228209,
+      "recall": 0.9952153110047847,
+      "f1-score": 0.9920508744038156,
+      "support": 627.0
+    },
+    "Medium": {
+      "precision": 0.8587570621468926,
+      "recall": 0.9382716049382716,
+      "f1-score": 0.8967551622418879,
+      "support": 162.0
+    },
+    "High": {
+      "precision": 0.8923076923076924,
+      "recall": 0.8345323741007195,
+      "f1-score": 0.862453531598513,
+      "support": 139.0
+    },
+    "Critical": {
+      "precision": 0.9813084112149533,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.9375,
+      "support": 117.0
+    },
+    "accuracy": 0.9540669856459331,
+    "macro avg": {
+      "precision": 0.9303199158230897,
+      "recall": 0.9163637968699183,
+      "f1-score": 0.9221898920610542,
+      "support": 1045.0
+    },
+    "weighted avg": {
+      "precision": 0.9550304989667217,
+      "recall": 0.9540669856459331,
+      "f1-score": 0.9539318425134656,
+      "support": 1045.0
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "model_type": "IsolationForest + StandardScaler",
+  "model_version": "anomaly-iforest-v2.0",
+  "trained_exclusively_on_normal": true,
+  "score_boundary_anchor": 0.5,
+  "score_min": -0.126848,
+  "score_max": 0.22,
+  "train_normal_samples": 1320,
+  "test_total_samples": 728,
+  "test_normal_samples": 400,
+  "test_anomaly_samples": 328,
+  "precision": 0.9591,
+  "recall": 1.0,
+  "f1_score": 0.9791,
+  "roc_auc": 0.9997,
+  "confusion_matrix": [
+    [
+      386,
+      14
+    ],
+    [
+      0,
+      328
+    ]
+  ],
+  "feature_columns": [
+    "engine_temp_c",
+    "battery_voltage_v",
+    "vehicle_speed_kmh",
+    "oil_pressure_kpa",
+    "rpm",
+    "brake_temp_c",
+    "delta_engine_temp_c",
+    "delta_battery_voltage_v",
+    "delta_brake_temp_c",
+    "delta_oil_pressure_kpa",
+    "oil_per_krpm",
+    "thermal_load_index"
+  ],
+  "classification_report": {
+    "normal": {
+      "precision": 1.0,
+      "recall": 0.965,
+      "f1-score": 0.9821882951653944,
+      "support": 400.0
+    },
+    "anomaly": {
+      "precision": 0.9590643274853801,
+      "recall": 1.0,
+      "f1-score": 0.9791044776119403,
+      "support": 328.0
+    },
+    "accuracy": 0.9807692307692307,
+    "macro avg": {
+      "precision": 0.97953216374269,
+      "recall": 0.9824999999999999,
+      "f1-score": 0.9806463863886674,
+      "support": 728.0
+    },
+    "weighted avg": {
+      "precision": 0.9815564552406657,
+      "recall": 0.9807692307692307,
+      "f1-score": 0.980798882861091,
+      "support": 728.0
+    }
+  }
+}

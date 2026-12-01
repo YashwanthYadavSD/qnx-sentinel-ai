@@ -1,0 +1,1 @@
+"""QNX Sentinel AI - Vehicle Sensor Simulator package."""

@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+database/*.db
+database/*.db-wal
+database/*.db-shm
+qnx_core/build/
+qnx_vm/
+*.vmdk
+*.vdi
+*.iso
+*.log
+.DS_Store
+Thumbs.db
+logs/
+.backups/
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/shadow
+**/passwd
+id_rsa
+id_ed25519
+ssh_host_*
+
+# Generated data and build output
+*.db
+*.db-wal
+*.db-shm

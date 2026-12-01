@@ -1,0 +1,1 @@
+"""QNX Sentinel AI - SQLite persistence package."""
