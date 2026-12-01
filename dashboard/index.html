@@ -10,17 +10,69 @@
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-group">
+<div class="app-shell" id="app-shell">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-brand-wrap">
+        <div class="brand-group">
         <div class="brand-mark" aria-hidden="true">QS</div>
         <div>
           <h1 data-i18n="app.title">QNX Sentinel AI</h1>
           <p class="subtitle" data-i18n="app.subtitle">Real-Time QNX OS 8.0 Safety Monitor &amp; ML Predictive Risk Engine</p>
         </div>
       </div>
+      </div>
+      <button type="button" class="sidebar-icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" title="Toggle sidebar" aria-expanded="true" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button type="button" class="sidebar-icon-btn sidebar-close-btn" id="sidebar-close-btn" title="Close menu" aria-label="Close navigation">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
 
-      <div class="header-status">
+    <div class="sidebar-nav-label">Navigation</div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <button type="button" class="nav-item active" data-target="sec-overview" title="Overview &amp; Stream">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg></span>
+        <span class="nav-label">Overview &amp; Stream</span>
+      </button>
+      <button type="button" class="nav-item" data-target="sec-verdicts" title="Safety &amp; ML Verdicts">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+        <span class="nav-label">Safety &amp; ML Verdicts</span>
+      </button>
+      <button type="button" class="nav-item" data-target="sec-sensors" title="Live Sensors (6)">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m16.2 7.8 2.9-2.9"></path><path d="M18 12h4"></path><path d="m4.9 4.9 2.9 2.9"></path><path d="M2 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
+        <span class="nav-label">Live Sensors (6)</span>
+      </button>
+      <button type="button" class="nav-item" data-target="sec-analytics" title="Trends &amp; Health">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+        <span class="nav-label">Trends &amp; Health</span>
+      </button>
+      <button type="button" class="nav-item" data-target="sec-tables" title="Alerts &amp; History">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+        <span class="nav-label">Alerts &amp; History</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-card">
+        <div class="sidebar-footer-title">QNX Neutrino OS 8.0</div>
+        <div class="sidebar-footer-sub">Deterministic IPC + ML Cockpit</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar main-topbar" id="main-topbar">
+      <div class="topbar-left-mobile">
+        <button type="button" class="sidebar-icon-btn hamburger-btn" id="sidebar-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <span class="mobile-brand-title">QNX Sentinel AI</span>
+      </div>
+      <div class="topbar-actions-wrap">
+        <div class="header-status">
         <span id="badge-sim" class="badge badge-info" data-i18n="badge.simulated">SIMULATED TELEMETRY</span>
         <span id="badge-qnx" class="badge badge-warn">QNX: CONNECTING</span>
         <span id="badge-ws" class="badge badge-muted">WS: CONNECTING</span>
@@ -36,15 +88,18 @@
         </select>
         <a href="/api/report/export" class="btn btn-secondary" data-i18n="btn.export">Export Report</a>
       </div>
+      </div>
     </header>
+    
 
     <div id="stale-banner" class="stale-banner hidden" role="status" aria-live="polite">
       <span class="stale-dot" aria-hidden="true"></span>
       <span id="stale-banner-text" data-i18n="stale.banner">Telemetry feed paused or stale &mdash; showing last persisted reading.</span>
     </div>
 
+    
     <main class="main-content">
-      <section class="control-bar card" aria-label="Telemetry Stream Controls">
+<section data-section="sec-overview" id="sec-overview" class="control-bar card" aria-label="Telemetry Stream Controls">
         <div class="control-left">
           <span class="control-label" data-i18n="sim.title">Vehicle Telemetry Simulator</span>
           <label for="sim-mode" class="sr-only">Simulation Scenario</label>
@@ -66,8 +121,7 @@
           <span id="sim-status-text">Idle</span>
         </div>
       </section>
-
-      <section class="verdict-grid" aria-live="polite">
+<section data-section="sec-verdicts" id="sec-verdicts" class="verdict-grid" aria-live="polite">
         <article class="card verdict-card">
           <div class="verdict-head">
             <div>
@@ -104,8 +158,7 @@
           <p class="disclaimer" data-i18n="ml.disclaimer">Note: ML risk scores are probabilistic estimates and complement deterministic QNX safety thresholds.</p>
         </article>
       </section>
-
-      <section class="sensors-grid" aria-label="Live Vehicle Sensor Channels">
+<section data-section="sec-sensors" id="sec-sensors" class="sensors-grid" aria-label="Live Vehicle Sensor Channels">
         <article class="card sensor-card" data-sensor="engine_temp_c">
           <div class="sensor-top"><span data-i18n="sensor.engine_temp">Engine Temp</span><span class="sensor-unit">&deg;C</span></div>
           <div class="sensor-value mono" id="val-engine_temp_c">--</div>
@@ -148,8 +201,7 @@
           <div class="sensor-range mono" data-i18n="range.brake_temp">Nominal: 25&ndash;319 &deg;C</div>
         </article>
       </section>
-
-      <section class="main-split">
+<section data-section="sec-analytics" id="sec-analytics" class="main-split">
         <article class="card chart-card">
           <div class="section-head">
             <h3 data-i18n="chart.title">Live Multi-Sensor Telemetry Trend</h3>
@@ -201,8 +253,7 @@
           </div>
         </article>
       </section>
-
-      <section class="tables-split">
+<section data-section="sec-tables" id="sec-tables" class="tables-split">
         <article class="card table-card">
           <div class="section-head">
             <h3 data-i18n="alerts.title">Safety &amp; Predictive Alerts</h3>
@@ -243,8 +294,9 @@
           </div>
         </article>
       </section>
-    </main>
+</main>
   </div>
+</div>
   <script src="/static/app.js"></script>
 </body>
 </html>
